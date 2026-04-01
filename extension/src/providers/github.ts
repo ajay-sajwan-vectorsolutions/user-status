@@ -98,22 +98,25 @@ export class GitHubProvider {
     const commits = collection.totalCommitContributions;
     const reposWorked = collection.commitContributionsByRepository.length;
 
-    const repoHistories: RepoHistory[] = [];
-    for (const { repository } of collection.commitContributionsByRepository) {
-      const repoData = await this.gql<{
-        repository: {
-          defaultBranchRef: { target: { history: RepoHistory } } | null;
-        };
-      }>(REPO_STATS_QUERY, {
-        owner: repository.owner.login,
-        name: repository.name,
-        since: from,
-        until: to,
-        authorId: this.viewerNodeId
-      });
-      const history = repoData.repository.defaultBranchRef?.target?.history;
-      if (history) repoHistories.push(history);
-    }
+    const repoHistories = (
+      await Promise.all(
+        collection.commitContributionsByRepository.map(({ repository }) =>
+          this.gql<{
+            repository: {
+              defaultBranchRef: { target: { history: RepoHistory } } | null;
+            };
+          }>(REPO_STATS_QUERY, {
+            owner: repository.owner.login,
+            name: repository.name,
+            since: from,
+            until: to,
+            authorId: this.viewerNodeId
+          })
+        )
+      )
+    )
+      .map(repoData => repoData.repository.defaultBranchRef?.target?.history)
+      .filter((h): h is RepoHistory => h !== undefined);
 
     const { linesAdded, linesDeleted, netLines } = GitHubProvider.calcLineStats(repoHistories);
 
