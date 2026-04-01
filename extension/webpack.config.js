@@ -15,7 +15,7 @@ const extensionConfig = {
   },
   resolve: { extensions: ['.ts', '.js'] },
   module: {
-    rules: [{ test: /\.ts$/, loader: 'ts-loader', exclude: /node_modules/ }]
+    rules: [{ test: /\.tsx?$/, loader: 'ts-loader', exclude: /node_modules/ }]
   }
 };
 
