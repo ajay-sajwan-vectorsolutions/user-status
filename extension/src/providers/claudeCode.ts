@@ -38,12 +38,14 @@ export class ClaudeCodeProvider {
     since.setDate(since.getDate() - days);
     const sinceStr = since.toISOString().slice(0, 10);
 
-    const rows = db
-      .prepare('SELECT tokens, cost, sessions FROM daily_snapshots WHERE date >= ?')
-      .all(sinceStr) as SnapshotRow[];
-
-    db.close();
-    return ClaudeCodeProvider.aggregateSnapshots(rows);
+    try {
+      const rows = db
+        .prepare('SELECT tokens, cost, sessions FROM daily_snapshots WHERE date >= ?')
+        .all(sinceStr) as SnapshotRow[];
+      return ClaudeCodeProvider.aggregateSnapshots(rows);
+    } finally {
+      db.close();
+    }
   }
 
   static parseLiveTodayStats(raw: string): ClaudeStats {
