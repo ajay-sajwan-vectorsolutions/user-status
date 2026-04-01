@@ -1,0 +1,53 @@
+{
+  "name": "user-status",
+  "displayName": "User Status",
+  "description": "Daily, weekly, and monthly developer stats in your sidebar.",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "user-status", "title": "User Status", "icon": "resources/icon.svg" }
+      ]
+    },
+    "views": {
+      "user-status": [
+        { "type": "webview", "id": "userStatus.panel", "name": "User Status" }
+      ]
+    },
+    "commands": [
+      { "command": "userStatus.refresh", "title": "User Status: Refresh" }
+    ]
+  },
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch",
+    "test": "jest",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.8",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "css-loader": "^6.10.0",
+    "jest": "^29.7.0",
+    "style-loader": "^3.3.4",
+    "ts-jest": "^29.2.0",
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.4.0",
+    "webpack": "^5.91.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}
