@@ -25,13 +25,25 @@ export class ClaudeCodeProvider {
 
   private readDailyFile(): ClaudeStats {
     const filePath = path.join(this.claudeDir, 'live-today-stats.json');
-    const raw = fs.readFileSync(filePath, 'utf-8');
-    return ClaudeCodeProvider.parseLiveTodayStats(raw);
+    try {
+      const raw = fs.readFileSync(filePath, 'utf-8');
+      return ClaudeCodeProvider.parseLiveTodayStats(raw);
+    } catch (err) {
+      if ((err as NodeJS.ErrnoException).code === 'ENOENT') {
+        return { tokensUsed: 0, cost: 0, sessions: 0, contextRemainingPercent: null };
+      }
+      throw err;
+    }
   }
 
   private queryDb(period: Period): ClaudeStats {
     const dbPath = path.join(this.claudeDir, 'analytics.db');
-    const db = new Database(dbPath, { readonly: true });
+    let db: InstanceType<typeof Database>;
+    try {
+      db = new Database(dbPath, { readonly: true });
+    } catch {
+      return { tokensUsed: 0, cost: 0, sessions: 0, contextRemainingPercent: null };
+    }
 
     const days = period === 'weekly' ? 7 : 30;
     const since = new Date();

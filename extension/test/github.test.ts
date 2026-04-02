@@ -3,23 +3,29 @@ import { GitHubProvider } from '../src/providers/github';
 describe('GitHubProvider.buildDateRange', () => {
   it('daily: from is start of today, to is end of today', () => {
     const { from, to } = GitHubProvider.buildDateRange('daily');
-    const today = new Date().toISOString().slice(0, 10);
-    expect(from).toContain(today);
-    expect(to).toContain(today);
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    expect(from).toContain(todayStr);
+    // 'to' is local end-of-day; verify by parsing back to a Date and checking local date parts
+    const toParsed = new Date(to);
+    const toLocalStr = `${toParsed.getFullYear()}-${String(toParsed.getMonth()+1).padStart(2,'0')}-${String(toParsed.getDate()).padStart(2,'0')}`;
+    expect(toLocalStr).toBe(todayStr);
   });
 
   it('weekly: from is 7 days ago', () => {
     const { from } = GitHubProvider.buildDateRange('weekly');
     const d = new Date();
     d.setDate(d.getDate() - 7);
-    expect(from).toContain(d.toISOString().slice(0, 10));
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    expect(from).toContain(dateStr);
   });
 
   it('monthly: from is 30 days ago', () => {
     const { from } = GitHubProvider.buildDateRange('monthly');
     const d = new Date();
     d.setDate(d.getDate() - 30);
-    expect(from).toContain(d.toISOString().slice(0, 10));
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    expect(from).toContain(dateStr);
   });
 });
 

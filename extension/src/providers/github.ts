@@ -146,6 +146,9 @@ export class GitHubProvider {
       },
       body: JSON.stringify({ query, variables })
     });
+    if (!response.ok) {
+      throw new Error(`GitHub API HTTP ${response.status}: ${response.statusText}`);
+    }
     const json = await response.json() as { data: T; errors?: unknown[] };
     if (json.errors?.length) {
       throw new Error(`GitHub API: ${JSON.stringify(json.errors)}`);
@@ -154,22 +157,18 @@ export class GitHubProvider {
   }
 
   static buildDateRange(period: Period): { from: string; to: string } {
-    const now = new Date();
+    const to = new Date();
+    to.setHours(23, 59, 59, 999);
 
-    // Derive the date string via toISOString() to match how tests (and callers)
-    // compute date strings: `new Date().toISOString().slice(0, 10)`.
-    // This correctly handles DST transitions and timezone offsets.
-    const toDateStr = now.toISOString().slice(0, 10);
-    const to = `${toDateStr}T23:59:59.999Z`;
-
-    const fromDate = new Date(now);
-    if (period !== 'daily') {
-      fromDate.setDate(fromDate.getDate() - (period === 'weekly' ? 7 : 30));
+    const from = new Date();
+    if (period === 'daily') {
+      from.setHours(0, 0, 0, 0);
+    } else {
+      from.setDate(from.getDate() - (period === 'weekly' ? 7 : 30));
+      from.setHours(0, 0, 0, 0);
     }
-    const fromDateStr = fromDate.toISOString().slice(0, 10);
-    const from = `${fromDateStr}T00:00:00.000Z`;
 
-    return { from, to };
+    return { from: from.toISOString(), to: to.toISOString() };
   }
 
   static calcLineStats(repos: RepoHistory[]): Pick<GitStats, 'linesAdded' | 'linesDeleted' | 'netLines'> {
