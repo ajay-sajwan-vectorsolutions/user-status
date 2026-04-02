@@ -1,0 +1,8 @@
+src/**
+webview-src/**
+test/**
+webpack.config.js
+tsconfig*.json
+jest.config.ts
+.gitignore
+*.vsix

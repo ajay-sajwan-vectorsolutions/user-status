@@ -3,23 +3,44 @@
   "displayName": "User Status",
   "description": "Daily, weekly, and monthly developer stats in your sidebar.",
   "version": "0.0.1",
-  "engines": { "vscode": "^1.85.0" },
-  "categories": ["Other"],
+  "publisher": "user-status-local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/local/user-status"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
   "activationEvents": [],
   "main": "./dist/extension.js",
   "contributes": {
     "viewsContainers": {
       "activitybar": [
-        { "id": "user-status", "title": "User Status", "icon": "resources/icon.svg" }
+        {
+          "id": "user-status",
+          "title": "User Status",
+          "icon": "resources/icon.svg"
+        }
       ]
     },
     "views": {
       "user-status": [
-        { "type": "webview", "id": "userStatus.panel", "name": "User Status" }
+        {
+          "type": "webview",
+          "id": "userStatus.panel",
+          "name": "User Status"
+        }
       ]
     },
     "commands": [
-      { "command": "userStatus.refresh", "title": "User Status: Refresh" }
+      {
+        "command": "userStatus.refresh",
+        "title": "User Status: Refresh"
+      }
     ]
   },
   "scripts": {
@@ -41,6 +62,7 @@
     "style-loader": "^3.3.4",
     "ts-jest": "^29.2.0",
     "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.4.0",
     "webpack": "^5.91.0",
     "webpack-cli": "^5.1.4"
