@@ -24,7 +24,14 @@ function ContextBar({ pct }: { pct: number }): React.ReactElement {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
       <span>{pct}%</span>
-      <div style={{ flex: 1, height: '6px', background: 'var(--vscode-editorWidget-border)', borderRadius: '3px', overflow: 'hidden' }}>
+      <div
+        role="progressbar"
+        aria-valuenow={pct}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Context remaining"
+        style={{ flex: 1, height: '6px', background: 'var(--vscode-editorWidget-border)', borderRadius: '3px', overflow: 'hidden' }}
+      >
         <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: '3px' }} />
       </div>
     </div>

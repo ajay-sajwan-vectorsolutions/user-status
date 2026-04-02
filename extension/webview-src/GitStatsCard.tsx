@@ -21,7 +21,7 @@ export function GitStatsCard({ stats }: { stats: GitStats }): React.ReactElement
   const rows: [string, string, string?][] = [
     ['Commits',       fmt(stats.commits)],
     ['Lines Added',   fmt(stats.linesAdded, true),   add],
-    ['Lines Deleted', fmt(stats.linesDeleted, true),  del],
+    ['Lines Deleted', fmt(stats.linesDeleted),  del],
     ['Net',           fmt(stats.netLines, true),      stats.netLines >= 0 ? add : del],
     ['Repos Worked',  fmt(stats.reposWorked)],
     ['PRs Approved',  fmt(stats.prsApproved)]

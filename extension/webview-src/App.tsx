@@ -77,12 +77,13 @@ export function App(): React.ReactElement {
     <div style={css.wrap}>
       <div style={css.header}>
         <strong>User Status</strong>
-        <button style={css.refreshBtn} title="Refresh" onClick={() => vscode.postMessage({ type: 'refresh' })}>↻</button>
+        <button style={css.refreshBtn} title="Refresh" aria-label="Refresh" onClick={() => vscode.postMessage({ type: 'refresh' })}>↻</button>
       </div>
       <div style={css.tabs}>
         {(['daily', 'weekly', 'monthly'] as Period[]).map(p => (
           <button key={p}
             style={{ ...css.tab, ...(period === p ? css.activeTab : {}) }}
+            aria-pressed={period === p}
             onClick={() => changePeriod(p)}>
             {p.charAt(0).toUpperCase() + p.slice(1)}
           </button>
